@@ -217,11 +217,21 @@ services:
     environment:
       TZ: *timezone
       RECYCLARR_API_KEY: "${RECYCLARR_API_KEY:?}"
-      RECYCLARR_CREATE_CONFIG: "true"
     networks:
       - media-server
     restart: unless-stopped
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.recyclarr.rule: Host(`recyclarr.media.int.saphnet.xyz`)
+      traefik.http.routers.recyclarr.entrypoints: websecure
+      traefik.http.routers.recyclarr.tls: "true"
+      traefik.http.routers.recyclarr.tls.certresolver: letsencrypt
+      traefik.http.routers.recyclarr.tls.domains[0].main: *media_domains_main
+      traefik.http.routers.recyclarr.tls.domains[0].sans: *media_domains_sans
+      traefik.http.routers.recyclarr.service: recyclarr-svc
+      traefik.http.services.recyclarr-svc.loadBalancer.server.port: "7982"
     user: "1000:1000"
+    security_opt: ['no-new-privileges:true']
     
   radarr: # For movies
     container_name: radarr
