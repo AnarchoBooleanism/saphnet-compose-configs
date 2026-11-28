@@ -3,6 +3,8 @@
 # - TIMEZONE
 # - RECYCLARR_API_KEY (create with "openssl rand -hex 32")
 
+# TODO: Once complete, remove other media-server-* volumes and their references
+
 x-common:
   TIMEZONE: &timezone "${TIMEZONE}"
   NAS_NFS_DRIVER_OPTS: &nas_nfs_driver_opts
@@ -66,6 +68,7 @@ services:
     volumes:
       - jellyfin-config:/config # Also, self-signed cert files in here
       - jellyfin-cache:/cache
+      - media-server-common:/mnt
       - media-server-movies:/media/movies
       - media-server-tv:/media/tv
       - media-server-anime:/media/anime
@@ -237,6 +240,7 @@ services:
     container_name: radarr
     volumes:
       - radarr-config:/config
+      - media-server-common:/mnt
       - media-server-movies:/movies # Jellyfin movies folder
       - seedbox-torrent-downloads:/downloads # Deluge complete downloads folder
     # ports:
@@ -257,6 +261,7 @@ services:
     container_name: radarr-anime
     volumes:
       - radarr-anime-config:/config
+      - media-server-common:/mnt
       - media-server-anime-movies:/anime-movies # Jellyfin movies folder
       - seedbox-torrent-downloads:/downloads # Deluge complete downloads folder
     # ports:
@@ -277,6 +282,7 @@ services:
     container_name: sonarr
     volumes:
       - sonarr-config:/config
+      - media-server-common:/mnt
       - media-server-tv:/tv
       - seedbox-torrent-downloads:/downloads
     # ports:
@@ -297,6 +303,7 @@ services:
     container_name: sonarr-anime
     volumes:
       - sonarr-anime-config:/config
+      - media-server-common:/mnt
       - media-server-anime:/anime
       - seedbox-torrent-downloads:/downloads
     # ports:
@@ -317,6 +324,7 @@ services:
     container_name: bazarr
     volumes:
       - bazarr-config:/config
+      - media-server-common:/mnt
       - media-server-movies:/movies
       - media-server-tv:/tv
     # ports:
@@ -337,6 +345,7 @@ services:
     container_name: bazarr-anime
     volumes:
       - bazarr-anime-config:/config
+      - media-server-common:/mnt
       - media-server-anime-movies:/anime-movies
       - media-server-anime:/anime
     # ports:
@@ -373,6 +382,10 @@ volumes:
   sonarr-anime-config:
   bazarr-config:
   bazarr-anime-config:
+  media-server-common:
+    driver_opts:
+      <<: *nas_nfs_driver_opts
+      device: ":/mnt/saphnet-nas1b/media-server"
   media-server-movies:
     driver_opts:
       <<: *nas_nfs_driver_opts
