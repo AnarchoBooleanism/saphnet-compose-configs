@@ -1,6 +1,7 @@
 # Environment variables to set:
 # - TAILSCALE_IP, if you want to restrict access to certain ports to just Tailscale only (for external Traefik)
 # - TIMEZONE
+# - RECYCLARR_API_KEY (create with "openssl rand -hex 32")
 
 x-common:
   TIMEZONE: &timezone "${TIMEZONE}"
@@ -215,6 +216,7 @@ services:
       - recyclarr-config:/config
     environment:
       TZ: *timezone
+      RECYCLARR_API_KEY: "${RECYCLARR_API_KEY:?}"
       RECYCLARR_CREATE_CONFIG: "true"
     networks:
       - media-server

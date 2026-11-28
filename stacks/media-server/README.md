@@ -13,6 +13,7 @@ This setup is designed to work with an NFS server, with a central directory for 
   - `anime`: A directory that contains anime TV show files, from Sonarr (anime).
 - `deluge`: Has the subdirectories `torrent_files` and `torrent_downloads`, respectively for .torrent files and completed downloads, which the Deluge Seedbox deals with.
 
-When deploying, make sure to set these environment variables with your secrets:
+When deploying, make sure to set these environment variables, some with your secrets:
 - `TAILSCALE_IP` - For certain services with exposed ports that bypass Traefik, set this if you want to restrict the interfaces from which it can be reached (e.g. restricting from public access)
 - `TIMEZONE` - The name of a [tz time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) to use as the timezone (you can use the `TIMEZONE` Variable from Komodo)
+- `RECYCLARR_API_KEY` - The API key for Recyclarr to use, which must be at least 32 characters long (you can generate it by running `openssl rand -hex 32`)
