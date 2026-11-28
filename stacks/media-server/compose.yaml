@@ -387,21 +387,29 @@ volumes:
       <<: *nas_nfs_driver_opts
       device: ":/mnt/saphnet-nas1b/media-server"
   media-server-movies:
+    driver: local
     driver_opts:
-      <<: *nas_nfs_driver_opts
-      device: ":/mnt/saphnet-nas1b/media-server/jellyfin/movies"
+      type: tmpfs
+      device: tmpfs
+      o: size=100m
   media-server-tv:
+    driver: local
     driver_opts:
-      <<: *nas_nfs_driver_opts
-      device: ":/mnt/saphnet-nas1b/media-server/jellyfin/tv"
+      type: tmpfs
+      device: tmpfs
+      o: size=100m
   media-server-anime:
+    driver: local
     driver_opts:
-      <<: *nas_nfs_driver_opts
-      device: ":/mnt/saphnet-nas1b/media-server/jellyfin/anime"
+      type: tmpfs
+      device: tmpfs
+      o: size=100m
   media-server-anime-movies:
+    driver: local
     driver_opts:
-      <<: *nas_nfs_driver_opts
-      device: ":/mnt/saphnet-nas1b/media-server/jellyfin/anime-movies"
+      type: tmpfs
+      device: tmpfs
+      o: size=100m
   seedbox-torrent-files:
     driver_opts:
       <<: *nas_nfs_driver_opts
