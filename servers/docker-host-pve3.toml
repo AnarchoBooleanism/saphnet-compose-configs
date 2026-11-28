@@ -144,6 +144,11 @@ links = [
 destroy_before_deploy = true
 linked_repo = "saphnet-compose-configs"
 run_directory = "stacks/media-server"
+config_files = [
+  { path = "secrets/docker-host-pve3.enc.env", requires = "Redeploy" },
+]
+compose_cmd_wrapper = "sops exec-env secrets/docker-host-pve3.enc.env '[[COMPOSE_COMMAND]]'"
+compose_cmd_wrapper_include = ["up", "config", "build", "pull", "run"]
 environment = """
 TAILSCALE_IP = '[[TAILSCALE_IP_PVE3]]'
 TIMEZONE = '[[TIMEZONE]]'
