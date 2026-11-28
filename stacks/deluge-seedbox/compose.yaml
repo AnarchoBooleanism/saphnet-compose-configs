@@ -44,7 +44,7 @@ services:
         condition: service_healthy
     volumes:
       - deluge-config:/config
-      - seedbox-files:/seedbox-data
+      - seedbox-files:/mnt/deluge # Matches layout on media-server services
     environment:
       PUID: "1000"
       PGID: "1000"
