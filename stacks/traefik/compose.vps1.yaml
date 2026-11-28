@@ -175,7 +175,7 @@ services:
       traefik.http.services.seerr-svc.loadbalancer.server.url: http://docker-host-pve3:5055
 
   under-construction: # Serving "under construction" pages
-    image: ghcr.io/palmergw/under-construction-page:latest@sha256:145234498df99103c620cbef861379b02234d3a0cfe2fac3f783a3531c564050
+    image: ghcr.io/palmergw/under-construction-page:latest@sha256:a302998103d608f54be5adedd99b565a5d97d7f406830191943a03a6043cbb0f
     container_name: under-construction
     networks:
       - web_bridge
