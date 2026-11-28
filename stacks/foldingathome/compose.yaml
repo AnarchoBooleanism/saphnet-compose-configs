@@ -3,7 +3,7 @@ x-common:
 
 services:
   foldingathome:
-    image: ghcr.io/linuxserver/foldingathome:8.5.6@sha256:1e747073857c8606e37afeeb3bdc3bce6855f4fa0a90c640dbb22fe593aafc56
+    image: ghcr.io/linuxserver/foldingathome:8.5.6@sha256:ea1f2329b873abf1c921724aed7395871bd31860037cd839f2f0dfe29adcc508
     container_name: foldingathome
     volumes:
       - foldingathome:/config
