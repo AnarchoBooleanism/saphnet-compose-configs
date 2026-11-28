@@ -56,7 +56,7 @@ x-common:
 
 services:
   database:
-    image: mariadb:12@sha256:4ebbcf100a3ba320766dfa0e1af008df12261301db6ef72798c7650f70794aed
+    image: mariadb:12@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3
     volumes:
       - database-data:/var/lib/mysql
     environment:
@@ -69,7 +69,7 @@ services:
     restart: unless-stopped
   
   cache:
-    image: redis:8@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
+    image: redis:8@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
     networks:
       - pterodactyl_panel_internal
     restart: unless-stopped
