@@ -1,4 +1,4 @@
-FROM itzg/mc-proxy:java25@sha256:8d4b77b4aa7f2a6570c27d0c3fa537bd336fa09840ca74d890fbb144d8547dcd
+FROM itzg/mc-proxy:java25@sha256:7ea354d06d52a6b8d42c7afb221bd239bcd932feeab991cc3118fe8ffbd19056
 
 # Create welcome messages
 ENV ENV="/etc/profile"
