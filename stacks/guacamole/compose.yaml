@@ -1,6 +1,6 @@
 services:
   guacdb:
-    image: mariadb:12@sha256:4ebbcf100a3ba320766dfa0e1af008df12261301db6ef72798c7650f70794aed
+    image: mariadb:12@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3
     container_name: guacamoledb
     volumes:
       - guac-db-data:/var/lib/mysql
@@ -14,14 +14,14 @@ services:
     restart: unless-stopped
 
   guacd:
-    image: guacamole/guacd:latest@sha256:ac1eeab374a3c4c5e55c3007c2c083c184d5919eee626b7cb627fed136d3c235
+    image: guacamole/guacd:latest@sha256:2267a4a8dd4c473725e413a645cb41040abbe7f46417ff0e4b57693d2c2f2286
     container_name: guacd
     networks:
       - web_bridge
     restart: unless-stopped
 
   guacamole:
-    image: guacamole/guacamole:latest@sha256:10580439f9b9cb56bc4c4593fad514a481ecf110d58dd4caeb38592de759f40c
+    image: guacamole/guacamole:latest@sha256:04b66a4274cb74d099a42cf883018315d8c4a7c2b984841e05bc09c2d004bd73
     container_name: guacamole
     depends_on:
       - guacd
