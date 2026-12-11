@@ -81,7 +81,7 @@ services:
       traefik.http.routers.thevoidpact.service: thevoidpact-map-svc # Dummy service
       # An "under construction" page wasn't fun enough...
       traefik.http.middlewares.thevoidpact-redirectregex.redirectregex.regex: "^https://thevoidpact\\.xyz/(.*)"
-      traefik.http.middlewares.thevoidpact-redirectregex.redirectregex.replacement: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      traefik.http.middlewares.thevoidpact-redirectregex.redirectregex.replacement: "https://www.youtube.com/watch?v=LiAAysNT3H8"
 
       # www.thevoidpact.xyz
       traefik.http.routers.thevoidpact-www.rule: "Host(`www.thevoidpact.xyz`)"
