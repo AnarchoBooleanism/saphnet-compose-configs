@@ -28,7 +28,7 @@ x-common:
 
 # Base instances of services to customize
 x-service-n8n: &n8n_common
-  image: n8nio/n8n:2.50.3@sha256:6dc48a8dbdfe070b3babacd128995635e61cd19da9172b9aa0d5546792bd4a23
+  image: n8nio/n8n:3.7.4@sha256:4081c664e5529bf7c67ef82a95c843a3d2ab7e338f710e8ce6c69d4719e0105c
   depends_on:
     redis:
       condition: service_healthy
@@ -139,7 +139,7 @@ services:
     <<: *n8n_common
 
   n8n-runner:
-    image: n8nio/runners:2.50.3@sha256:8a486d3bff0196d8d2d87a71d738655c0c79b81c4fe15959b68100841e1f0901
+    image: n8nio/runners:3.7.4@sha256:a77de73df46ee329a28f91cc59b6955e885a0b157314b98cb8ee17ea4df04137
     container_name: n8n-runner
     depends_on:
       - n8n
